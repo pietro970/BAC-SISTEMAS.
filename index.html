@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAC | Sistemas</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f3f3;color:#222}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#111;color:white;padding:24px 16px}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:35px}
+.symbol{width:43px;height:43px;background:#292929;border:1px solid #555;display:grid;place-items:center;font-weight:bold;border-radius:7px}
+.logo small{display:block;color:#aaa;margin-top:4px;font-size:10px}
+.section{font-size:11px;color:#888;margin:22px 10px 10px}
+.nav a{display:block;text-decoration:none;color:#ccc;padding:13px 12px;border-radius:5px;margin:4px 0;font-size:14px}
+.nav a.active,.nav a:hover{background:#303030;color:white}
+main{margin-left:245px;padding:30px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+header p{color:#777;font-size:13px;margin-top:6px}
+.profile{background:white;padding:10px 15px;border-radius:6px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.card,.panel{background:white;border:1px solid #e5e5e5;border-radius:7px;padding:20px}
+.card span{color:#777;font-size:13px}
+.card h2{font-size:27px;margin-top:12px}
+.panel h3{font-size:16px;margin-bottom:15px}
+.panel p{font-size:13px;color:#777;line-height:1.7}
+.status{display:inline-block;background:#eee;padding:7px 10px;border-radius:4px;font-size:12px;margin-top:12px}
+@media(max-width:700px){
+.sidebar{width:100%;height:auto;position:relative;padding:15px}
+.logo{margin-bottom:12px}
+.nav{display:flex;overflow-x:auto;gap:5px}
+.nav a{white-space:nowrap;font-size:12px;padding:10px}
+.section{display:none}
+main{margin:0;padding:18px}
+header{gap:10px}
+.profile{display:none}
+.cards{grid-template-columns:1fr 1fr;gap:10px}
+.card{padding:14px}
+.card h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="logo">
+<div class="symbol">BAC</div>
+<div><strong>BAC SISTEMAS</strong><small>PAINEL DE GERENCIAMENTO</small></div>
+</div>
+<div class="section">MENU PRINCIPAL</div>
+<nav class="nav">
+<a class="active" href="#inicio">▦ Painel inicial</a>
+<a href="#presenca">▣ Controle de presença</a>
+<a href="#membros">♙ Membros</a>
+<a href="#admin">⬡ Área administrativa</a>
+<a href="#relatorios">▤ Relatórios</a>
+</nav>
+</aside>
+<main>
+<header>
+<div>
+<h2 id="titulo">Painel inicial</h2>
+<p>Bem-vindo ao sistema de gerenciamento do BAC.</p>
+</div>
+<div class="profile">Membro BAC</div>
+</header>
+<section class="cards">
+<div class="card"><span>Total de membros</span><h2>--</h2></div>
+<div class="card"><span>Presentes hoje</span><h2>--</h2></div>
+<div class="card"><span>Ausentes hoje</span><h2>--</h2></div>
+</section>
+<section class="panel" id="inicio">
+<h3>Visão geral</h3>
+<p>Central de gerenciamento dos membros administrativos e militares do BAC.</p>
+<span class="status">Sistema em configuração</span>
+</section>
+<section class="panel" id="presenca" style="margin-top:16px">
+<h3>Controle de presença</h3>
+<p>O registro de presença será disponibilizado após a integração com o Discord e o banco de dados.</p>
+<span class="status">Aguardando integração</span>
+</section>
+<section class="panel" id="membros" style="margin-top:16px">
+<h3>Membros</h3>
+<p>Área destinada à consulta dos membros administrativos e militares.</p>
+</section>
+<section class="panel" id="admin" style="margin-top:16px">
+<h3>Área administrativa</h3>
+<p>Área reservada para a administração do BAC.</p>
+</section>
+<section class="panel" id="relatorios" style="margin-top:16px">
+<h3>Relatórios</h3>
+<p>Histórico de presenças e relatórios administrativos.</p>
+</section>
+</main>
+<script>
+const links=document.querySelectorAll('.nav a');
+const titulo=document.getElementById('titulo');
+links.forEach(link=>{
+link.addEventListener('click',()=>{
+links.forEach(item=>item.classList.remove('active'));
+link.classList.add('active');
+titulo.textContent=link.textContent.trim().replace(/^[▦▣♙⬡▤]\s*/,'');
+});
+});
+</script>
+</body>
+</html>
