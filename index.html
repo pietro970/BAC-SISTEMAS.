@@ -80,8 +80,20 @@ header{gap:10px}
 <span class="status">Aguardando integração</span>
 </section>
 <section class="panel" id="membros" style="margin-top:16px">
-<h3>Membros</h3>
-<p>Área destinada à consulta dos membros administrativos e militares.</p>
+<h3>Cadastro de membros</h3>
+
+<input id="nomeMembro" type="text" placeholder="Nome do membro">
+<br><br>
+
+<select id="categoriaMembro">
+<option value="administrative">Administrativo</option>
+<option value="military">Militar</option>
+</select>
+<br><br>
+
+<button onclick="cadastrarMembro()">Cadastrar membro</button>
+
+<p id="mensagemMembro"></p>
 </section>
 <section class="panel" id="admin" style="margin-top:16px">
 <h3>Área administrativa</h3>
@@ -114,6 +126,31 @@ const supabaseClient = supabase.createClient(
 );
 
 console.log("BAC conectado ao Supabase!");
+  async function cadastrarMembro() {
+  const nome = document.getElementById("nomeMembro").value.trim();
+  const categoria = document.getElementById("categoriaMembro").value;
+  const mensagem = document.getElementById("mensagemMembro");
+
+  if (!nome) {
+    mensagem.textContent = "Digite o nome do membro.";
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("bac_members")
+    .insert({
+      username: nome,
+      category: categoria
+    });
+
+  if (error) {
+    mensagem.textContent = "Erro ao cadastrar: " + error.message;
+    return;
+  }
+
+  mensagem.textContent = "Membro cadastrado com sucesso!";
+  document.getElementById("nomeMembro").value = "";
+}
 </script>
 </body>
 </html>
